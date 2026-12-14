@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-tools:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install pandas matplotlib
+
+      - name: Syntax check
+        run: python -m py_compile panel_check.py coef_plot.py
+
+      - name: Run panel diagnostics on the demo panel
+        run: |
+          python panel_check.py examples/demo_panel.csv --id country --time year --out ci_panel_report.md
+          test -s ci_panel_report.md
+          grep -q "DE" ci_panel_report.md
+
+      - name: Reproduce the demo event-study figure
+        run: |
+          python coef_plot.py examples/demo_coefs.csv --out ci_demo_plot --base -1
+          test -s ci_demo_plot.png
+          test -s ci_demo_plot.pdf
