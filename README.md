@@ -47,7 +47,7 @@ One-line version: **check → clean → estimate → tabulate → plot**.
 
 - The two Python tools are tested: on the synthetic demo panel with
   injected defects, `panel_check.py` detects all of them; `coef_plot.py`
-  output is in `examples/demo_event_study.png`.
+  reproduces the demo event-study figure from `examples/demo_coefs.csv`.
 - The four Stata files are syntax-checked but not yet run end-to-end in
   Stata. On first use, run the diagnostic section of each file first and
   open an issue with the log if anything breaks.
