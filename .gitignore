@@ -1,0 +1,15 @@
+# Data (never commit research data)
+*.dta
+*.csv
+!examples/demo_panel.csv
+!examples/demo_coefs.csv
+
+# Stata / Python artifacts
+*.log
+*.smcl
+__pycache__/
+*.pyc
+
+# Outputs
+*.pdf
+!examples/*.pdf
