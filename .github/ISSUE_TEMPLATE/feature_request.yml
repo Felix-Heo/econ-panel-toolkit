@@ -1,0 +1,22 @@
+name: Feature request
+description: Suggest an addition or improvement to the templates
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What research workflow is painful today?
+      description: Describe the step you keep rewriting by hand.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What should the toolkit do?
+      description: The template, check, or option you would like to see.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you have tried

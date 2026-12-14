@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this toolkit in your research, please cite it as below."
+title: "Econ Panel Toolkit: Stata and Python templates for applied panel-data econometrics"
+version: 0.1.0
+date-released: 2026-12-14
+authors:
+  - family-names: "He"
+    given-names: "Feifan"
+    alias: "Felix-Heo"
+repository-code: "https://github.com/Felix-Heo/econ-panel-toolkit"
+license: MIT
+keywords:
+  - econometrics
+  - panel data
+  - difference-in-differences
+  - event study
+  - Stata
+  - causal inference
+abstract: >-
+  Reusable Stata and Python templates for panel-data research in economics:
+  panel diagnostics, a cleaning pipeline with an audit trail, modern
+  difference-in-differences event studies (TWFE, Sun-Abraham,
+  Callaway-Sant'Anna), publication-ready tables, and consistent figures.

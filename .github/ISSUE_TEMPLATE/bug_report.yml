@@ -1,0 +1,41 @@
+name: Bug report
+description: Something in the toolkit does not work as documented
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Which part?
+      options:
+        - panel_check.py
+        - coef_plot.py
+        - 01_event_study_modern.do
+        - 02_table_export.do
+        - 03_data_cleaning.do
+        - 04_figure_style.do
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: The command or section you ran, and the error output (Stata log excerpt or Python traceback).
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect instead?
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Stata version and/or Python version, and your operating system.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: A small CSV or do-file snippet that triggers the problem. Please do not attach unpublished research data.

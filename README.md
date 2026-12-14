@@ -1,5 +1,8 @@
 # Econ Panel Toolkit
 
+[![CI](https://github.com/Felix-Heo/econ-panel-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/Felix-Heo/econ-panel-toolkit/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Reusable Stata + Python templates for panel-data research in economics:
 data cleaning, panel diagnostics, modern difference-in-differences event
 studies, publication-ready tables, and consistent figures.
@@ -8,6 +11,11 @@ Built by an economics PhD student who kept rewriting the same scaffolding
 for every project. The goal is a boring, reliable pipeline: check the panel
 first, clean it with an audit trail, then estimate — so that "the event
 study won't run" is diagnosed in minutes, not days.
+
+![Three-method event-study figure produced by coef_plot.py from the demo data](examples/demo_event_study.png)
+
+*The demo figure above is reproduced by CI on every push:
+`python3 coef_plot.py examples/demo_coefs.csv --base -1`.*
 
 ## What's inside
 
@@ -45,15 +53,37 @@ One-line version: **check → clean → estimate → tabulate → plot**.
 
 ## Verification status
 
-- The two Python tools are tested: on the synthetic demo panel with
-  injected defects, `panel_check.py` detects all of them; `coef_plot.py`
-  reproduces the demo event-study figure from `examples/demo_coefs.csv`.
+- The two Python tools are tested in CI on every push and pull request:
+  on the synthetic demo panel with injected defects, `panel_check.py`
+  detects all of them; `coef_plot.py` reproduces the demo event-study
+  figure from `examples/demo_coefs.csv`.
 - The four Stata files are syntax-checked but not yet run end-to-end in
   Stata. On first use, run the diagnostic section of each file first and
   open an issue with the log if anything breaks.
 - First run needs internet access to install Stata packages: `reghdfe`,
   `ftools`, `eventstudyinteract`, `csdid`, `drdid`, `did_imputation`,
   `coefplot`, `estout`, `winsor2` (install commands are in each file header).
+
+## Roadmap
+
+- Run the four Stata templates end-to-end and record verified Stata
+  versions.
+- Add a staggered-adoption demo panel so methods two and three can be
+  exercised on data where TWFE is known to mislead.
+- Add a balance-table template (pre-treatment covariate balance with
+  standardized differences).
+
+## Contributing
+
+Bug reports with logs and small, well-scoped pull requests are welcome —
+see [CONTRIBUTING.md](CONTRIBUTING.md). Changes are recorded in
+[CHANGELOG.md](CHANGELOG.md).
+
+## How to cite
+
+If this toolkit saves you time in a paper, a citation is appreciated.
+GitHub's "Cite this repository" button (from `CITATION.cff`) generates
+BibTeX and APA entries.
 
 ## License
 
@@ -75,5 +105,6 @@ MIT — see `LICENSE`.
 - `04_figure_style.do` / `coef_plot.py`：统一图形风格与系数图
 - `examples/`：合成演示数据与实跑产出
 
-验证状态：Python 两工具已实跑验证；Stata 四文件为语法自查版，未实跑，
-首次使用请先逐节跑诊断部分。
+验证状态：Python 两工具由 CI 在每次推送时自动实跑验证；Stata 四文件为
+语法自查版，未实跑，首次使用请先逐节跑诊断部分。贡献方式见
+`CONTRIBUTING.md`，版本记录见 `CHANGELOG.md`。
