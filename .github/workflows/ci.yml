@@ -24,9 +24,9 @@ jobs:
         run: python -m py_compile panel_check.py coef_plot.py
 
       - name: Run the test suite
-       run: python -m pytest tests -q
+        run: python -m pytest tests -q
        
-       - name: Run panel diagnostics on the demo panel
+      - name: Run panel diagnostics on the demo panel
         run: |
           python panel_check.py examples/demo_panel.csv --id country --time year --out ci_panel_report.md
           test -s ci_panel_report.md
