@@ -2,6 +2,23 @@
 
 All notable changes to this toolkit are documented here.
 
+## [0.2.0] - 2026-12-14
+
+### Added
+- `tests/`: pytest suite (9 tests) for both Python tools — injected-defect
+  detection on the demo panel (duplicate key, time gap, balance),
+  clean-panel acceptance, singleton reporting, malformed-input failures,
+  and PNG/PDF figure generation including `lo`/`hi` interval and
+  categorical-term inputs. CI now installs pytest and runs the suite on
+  every push and pull request.
+- `examples/WALKTHROUGH.md`: end-to-end worked example (check -> clean ->
+  estimate -> plot -> tabulate) with the actual expected output at each
+  step and guidance on reading the diagnostics before estimating.
+
+### Changed
+- README now links the walkthrough and documents the test suite under
+  Verification status.
+
 ## [0.1.0] - 2026-12-14
 
 First public release.

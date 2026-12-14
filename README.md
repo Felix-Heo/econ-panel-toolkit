@@ -51,9 +51,16 @@ study won't run" is diagnosed in minutes, not days.
 
 One-line version: **check → clean → estimate → tabulate → plot**.
 
+New here? [`examples/WALKTHROUGH.md`](examples/WALKTHROUGH.md) runs the
+whole pipeline on the demo data with the actual expected output at each
+step, including how to read the diagnostics before estimating anything.
+
 ## Verification status
 
-- The two Python tools are tested in CI on every push and pull request:
+- A pytest suite (`tests/`, 9 tests) covers defect detection (duplicate
+  keys, gaps, singletons), clean-panel acceptance, malformed-input
+  failures, and figure generation; CI runs it on every push.
+- The two Python tools are also exercised end-to-end in CI on every push and pull request:
   on the synthetic demo panel with injected defects, `panel_check.py`
   detects all of them; `coef_plot.py` reproduces the demo event-study
   figure from `examples/demo_coefs.csv`.
